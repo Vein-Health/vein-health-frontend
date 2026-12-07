@@ -7,6 +7,7 @@ import {
 
 import { LandingPage } from '../../features/marketing'
 import { WaitlistPage } from '../../features/marketing/waitlist-page'
+import { ResourceArticlePage, ResourcesPage } from '../../features/marketing/resources-page'
 import {
   CookiesPage,
   PrivacyPage,
@@ -61,6 +62,18 @@ const waitlistRoute = createRoute({
   component: WaitlistPage,
 })
 
+const resourcesRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/resources/',
+  component: ResourcesPage,
+})
+
+const articleRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/$slug',
+  component: ResourceArticlePage,
+})
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   privacyRoute,
@@ -69,6 +82,8 @@ const routeTree = rootRoute.addChildren([
   refundRoute,
   supportRoute,
   waitlistRoute,
+  resourcesRoute,
+  articleRoute,
 ])
 
 export const router = createRouter({ routeTree })
