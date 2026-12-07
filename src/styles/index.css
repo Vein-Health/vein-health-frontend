@@ -88,8 +88,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .resource-article__body li::marker { color: #7697d5; }
 .resource-article__body a { color: var(--blue-deep); text-underline-offset: .2em; }
 .resource-article__body code { padding: .1rem .3rem; border-radius: .25rem; background: var(--pale-blue); overflow-wrap: anywhere; }
-.article-figure { margin: 1.9rem 0 2.1rem; }
-.article-figure img { width: 100%; height: auto; aspect-ratio: 5 / 3; border-radius: 1.25rem; border: 1px solid #e4eaf5; background: #f5f8fe; }
+.article-figure { width: min(100%, 680px); margin: 2.3rem auto 2.5rem; }
+.article-figure img { width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 1.25rem; border: 1px solid #e4eaf5; background: #f5f8fe; }
 .article-figure figcaption { max-width: 66ch; margin-top: .65rem; color: #667792; font-size: .82rem; line-height: 1.55; }
 .resource-table-wrap { max-width: 100%; margin: 1.5rem 0; overflow-x: auto; }
 .resource-table-wrap table { width: 100%; border-collapse: collapse; font-size: .9em; }

@@ -1,30 +1,30 @@
 {
   "/organize-medical-records": [
-    { "after": "2. Create clear document categories", "src": "/assets/articles/organize-categories.svg", "alt": "Illustrative record folders labeled Lab results, Prescriptions, and Visit notes with file counts.", "caption": "Example categories make it easier to find the right record later." },
-    { "after": "3. Name your digital files consistently", "src": "/assets/articles/organize-file-names.svg", "alt": "Three sample file names that combine a date, document category, and descriptive PDF name.", "caption": "A date and a clear description are more useful than an automatic scan name." }
+    { "after": "2. Create clear document categories", "src": "/assets/articles/organize-categories.webp", "alt": "A person places a printed report in a folder marked Lab beside a Visits folder.", "caption": "Group records in categories you can find again." },
+    { "after": "3. Name your digital files consistently", "src": "/assets/articles/organize-file-names.webp", "alt": "A report is filed under a handwritten month, year, and document type label.", "caption": "Use the document date and type when naming a digital copy." }
   ],
   "/scan-medical-documents": [
-    { "after": "2. Use your phone's scanning feature", "src": "/assets/articles/scan-framing.svg", "alt": "Sample laboratory report framed completely for a phone scan, with readable test names and results.", "caption": "Keep all four corners in frame and capture every page." },
-    { "after": "3. Check the scan carefully", "src": "/assets/articles/scan-review.svg", "alt": "Sample scanned report beside a checklist for names, dates, units, values, and missing pages.", "caption": "Compare the scan with the original before saving it." }
+    { "after": "2. Use your phone's scanning feature", "src": "/assets/articles/scan-framing.webp", "alt": "A person holds a phone above a printed lab report in window light.", "caption": "Frame the whole page in even light." },
+    { "after": "3. Check the scan carefully", "src": "/assets/articles/scan-review-lab.webp", "alt": "A person compares a photo of a lab report on a phone with the printed page.", "caption": "Check readability and page completeness before saving." }
   ],
   "/medical-records-for-doctor-appointment": [
-    { "after": "1. Gather recent laboratory results", "src": "/assets/articles/appointment-pack.svg", "alt": "Example appointment packet containing a recent lab report, updated medication list, and previous visit notes.", "caption": "Bring the records most relevant to the conversation." },
-    { "after": "4. Write down your questions", "src": "/assets/articles/appointment-questions.svg", "alt": "Three written example questions about results, medicines, and what to record after the visit.", "caption": "A short written question list helps you use appointment time well." }
+    { "after": "1. Gather recent laboratory results", "src": "/assets/articles/appointment-pack.webp", "alt": "A person puts a slim folder containing a medical report into a bag.", "caption": "Bring records relevant to the reason for your visit." },
+    { "after": "4. Write down your questions", "src": "/assets/articles/appointment-questions.webp", "alt": "Two handwritten questions sit in a notebook beside a lab report.", "caption": "Write down your most important questions before the appointment." }
   ],
   "/how-to-read-blood-test-results": [
-    { "after": "2. Understand your result", "src": "/assets/articles/lab-report-fields.svg", "alt": "Illustrative blood test report labeling the test name, sample result, measurement unit, and collection date.", "caption": "A number is only one part of a result; keep its name, unit, and report date together." },
-    { "after": "4. Understand the reference range", "src": "/assets/articles/lab-reference-range.svg", "alt": "Sample fasting glucose result displayed with a laboratory reference range and a reminder that ranges vary.", "caption": "This is an illustration. Use the range printed by your laboratory and discuss questions with your clinician." }
+    { "after": "2. Understand your result", "src": "/assets/articles/lab-report-fields.webp", "alt": "A finger rests beside one filled row of a sample laboratory report.", "caption": "Read the test name, result, unit, and date together." },
+    { "after": "4. Understand the reference range", "src": "/assets/articles/lab-reference-range.webp", "alt": "A finger points to the reference range column on a sample laboratory report.", "caption": "Use the range printed by your laboratory and discuss questions with your clinician." }
   ],
   "/track-blood-test-results": [
-    { "after": "2. Organize reports by date", "src": "/assets/articles/tracking-date.svg", "alt": "Three original laboratory reports organized by sample dates in March, June, and October.", "caption": "Keep the complete original reports, including their dates and units." },
-    { "after": "6. Prepare a timeline for appointments", "src": "/assets/articles/tracking-timeline.svg", "alt": "Illustrative timeline of three dated lab reports showing which originals to bring to a visit.", "caption": "A simple timeline gives your care team the context behind a result." }
+    { "after": "2. Organize reports by date", "src": "/assets/articles/tracking-date.webp", "alt": "Three printed laboratory reports are sorted by collection date in a folder.", "caption": "Keep complete reports and sort them by collection date." },
+    { "after": "6. Prepare a timeline for appointments", "src": "/assets/articles/tracking-timeline.webp", "alt": "A hand adds one dated laboratory report to a folder of earlier reports.", "caption": "Keep each report's laboratory, units, and reference range with the result." }
   ],
   "/how-to-keep-a-medication-list": [
-    { "after": "2. Record the important details", "src": "/assets/articles/medication-list.svg", "alt": "Sample medication list with medicine names, example directions, and the original source for each entry.", "caption": "Copy medicine details from the label or prescription rather than memory." },
-    { "after": "3. Keep your medication list updated", "src": "/assets/articles/medication-update.svg", "alt": "Filled checklist showing when to add, change, or mark a medicine as stopped.", "caption": "Review the list whenever your care plan changes." }
+    { "after": "2. Record the important details", "src": "/assets/articles/medication-list.webp", "alt": "A person checks a medicine bottle while writing a short medication list.", "caption": "Copy details from the label or prescription; do not guess." },
+    { "after": "3. Keep your medication list updated", "src": "/assets/articles/medication-update.webp", "alt": "A person updates one line in a pocket medication notebook.", "caption": "Review the list whenever your clinician changes a medicine." }
   ],
   "/how-to-get-medical-records": [
-    { "after": "2. Check your patient portal", "src": "/assets/articles/records-portal.svg", "alt": "Illustrative patient portal menu with visit summaries, lab results, and medication history.", "caption": "Many portals let you open or download specific record types." },
-    { "after": "3. Contact the medical records department", "src": "/assets/articles/records-request.svg", "alt": "Four example steps: find the provider, request a copy, check the pages, and store the records securely.", "caption": "Check the copies you receive for missing pages or incorrect dates." }
+    { "after": "2. Check your patient portal", "src": "/assets/articles/records-portal.webp", "alt": "A person views a short list of medical records on a laptop.", "caption": "A provider may offer records through a portal or by request." },
+    { "after": "3. Contact the medical records department", "src": "/assets/articles/records-request.webp", "alt": "A person checks the pages of a printed records packet beside its envelope.", "caption": "Confirm the pages are complete, readable, and match what you requested." }
   ]
 }

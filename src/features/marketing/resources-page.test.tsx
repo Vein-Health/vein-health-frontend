@@ -20,7 +20,7 @@ describe('resource index', () => {
 })
 
 describe('article illustrations', () => {
-  it('places two small, populated examples in relevant sections of every article', () => {
+  it('places two compressed images in relevant sections of every article', () => {
     for (const article of articles) {
       const visuals = (articleMedia as Record<string, { after: string; src: string; alt: string; caption: string }[]>)[article.path]
       expect(visuals, article.path).toHaveLength(2)
@@ -29,10 +29,10 @@ describe('article illustrations', () => {
         expect(visual.alt.length).toBeGreaterThan(30)
         expect(visual.caption.length).toBeGreaterThan(30)
         const file = join(process.cwd(), 'public', visual.src.slice(1))
-        const svg = readFileSync(file, 'utf8')
-        expect(svg).toContain('ILLUSTRATIVE EXAMPLE')
-        expect((svg.match(/<text /g) ?? []).length).toBeGreaterThan(6)
-        expect(statSync(file).size).toBeLessThan(8_000)
+        const header = readFileSync(file).subarray(0, 12)
+        expect(header.toString('ascii', 0, 4)).toBe('RIFF')
+        expect(header.toString('ascii', 8, 12)).toBe('WEBP')
+        expect(statSync(file).size).toBeLessThan(300_000)
       }
     }
   })

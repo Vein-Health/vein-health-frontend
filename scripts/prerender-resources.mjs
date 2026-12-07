@@ -29,7 +29,7 @@ const body = (markdown, path) => {
   else if (block.startsWith('|')) content = `<div class="resource-table-wrap"><table>${lines.filter((line) => !/^\|[\s:|-]+\|$/.test(line)).map((line, index) => `<tr>${line.split('|').slice(1, -1).map((cell) => `<${index ? 'td' : 'th'}>${inline(cell.trim())}</${index ? 'td' : 'th'}>`).join('')}</tr>`).join('')}</table></div>`
   else content = `<p>${inline(block.replaceAll('\n', ' '))}</p>`
   }
-  const figures = (figuresAfter.get(index) ?? []).map((visual) => `<figure class="article-figure"><img src="${escape(visual.src)}" alt="${escape(visual.alt)}" width="1200" height="720" loading="lazy" decoding="async"><figcaption>${escape(visual.caption)}</figcaption></figure>`).join('')
+  const figures = (figuresAfter.get(index) ?? []).map((visual) => `<figure class="article-figure"><img src="${escape(visual.src)}" alt="${escape(visual.alt)}" width="1536" height="1024" loading="lazy" decoding="async"><figcaption>${escape(visual.caption)}</figcaption></figure>`).join('')
   return content + figures
 }).join('')
 }

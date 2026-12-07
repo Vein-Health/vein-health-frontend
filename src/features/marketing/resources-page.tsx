@@ -56,7 +56,7 @@ function ArticleBody({ article }: { article: Article }) {
       const rows = lines.filter((line) => !/^\|[\s:|-]+\|$/.test(line))
       content = <div className="resource-table-wrap"><table><thead><tr>{rows[0].split('|').slice(1, -1).map((cell) => <th key={cell}>{cell.trim()}</th>)}</tr></thead><tbody>{rows.slice(1).map((row, rowIndex) => <tr key={rowIndex}>{row.split('|').slice(1, -1).map((cell, cellIndex) => <td key={cellIndex}>{inline(cell.trim())}</td>)}</tr>)}</tbody></table></div>
     } else content = <p>{inline(block.replace(/\n/g, ' '))}</p>
-    return <Fragment key={index}>{content}{figuresAfter.get(index)?.map((visual) => <figure className="article-figure" key={visual.src}><img src={visual.src} alt={visual.alt} width="1200" height="720" loading="lazy" decoding="async" /><figcaption>{visual.caption}</figcaption></figure>)}</Fragment>
+    return <Fragment key={index}>{content}{figuresAfter.get(index)?.map((visual) => <figure className="article-figure" key={visual.src}><img src={visual.src} alt={visual.alt} width="1536" height="1024" loading="lazy" decoding="async" /><figcaption>{visual.caption}</figcaption></figure>)}</Fragment>
   })
 }
 
