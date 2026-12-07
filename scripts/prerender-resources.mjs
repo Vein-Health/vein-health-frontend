@@ -8,16 +8,17 @@ const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const inline = (text) => escape(text).replace(/\[([^\]]+)\]\(\/waitlist\)/g, '<a href="/waitlist">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/`([^`]+)`/g, '<code>$1</code>')
+const figure = (visual, featured = false) => `<figure class="article-figure${featured ? ' article-figure--featured' : ''}"><img src="${escape(visual.src)}" alt="${escape(visual.alt)}" width="1536" height="1024" loading="${featured ? 'eager' : 'lazy'}" decoding="async"><figcaption>${escape(visual.caption)}</figcaption></figure>`
 const body = (markdown, path) => {
   const blocks = markdown.replace(/([:.])\n(- )/g, '$1\n\n$2').split(/\n\s*\n/).slice(1)
   const figuresAfter = new Map()
-  for (const visual of articleMedia[path] ?? []) {
+  for (const visual of (articleMedia[path] ?? []).slice(1)) {
     const heading = blocks.findIndex((block) => block === `## ${visual.after}`)
     if (heading < 0) throw new Error(`Missing illustration section: ${path} ${visual.after}`)
     const nextHeading = blocks.findIndex((block, index) => index > heading && block.startsWith('## '))
-    const paragraph = blocks.findIndex((block, index) => index > heading && (nextHeading < 0 || index < nextHeading) && !block.startsWith('#') && !block.startsWith('- ') && !block.startsWith('|'))
-    if (paragraph < 0) throw new Error(`Missing illustration paragraph: ${path} ${visual.after}`)
-    figuresAfter.set(paragraph, [...(figuresAfter.get(paragraph) ?? []), visual])
+    const end = (nextHeading < 0 ? blocks.length : nextHeading) - 1
+    if (end <= heading) throw new Error(`Missing illustration content: ${path} ${visual.after}`)
+    figuresAfter.set(end, [...(figuresAfter.get(end) ?? []), visual])
   }
   return blocks.map((block, index) => {
   let content
@@ -29,13 +30,14 @@ const body = (markdown, path) => {
   else if (block.startsWith('|')) content = `<div class="resource-table-wrap"><table>${lines.filter((line) => !/^\|[\s:|-]+\|$/.test(line)).map((line, index) => `<tr>${line.split('|').slice(1, -1).map((cell) => `<${index ? 'td' : 'th'}>${inline(cell.trim())}</${index ? 'td' : 'th'}>`).join('')}</tr>`).join('')}</table></div>`
   else content = `<p>${inline(block.replaceAll('\n', ' '))}</p>`
   }
-  const figures = (figuresAfter.get(index) ?? []).map((visual) => `<figure class="article-figure"><img src="${escape(visual.src)}" alt="${escape(visual.alt)}" width="1536" height="1024" loading="lazy" decoding="async"><figcaption>${escape(visual.caption)}</figcaption></figure>`).join('')
+  const figures = (figuresAfter.get(index) ?? []).map((visual) => figure(visual)).join('')
   return content + figures
 }).join('')
 }
 
-const render = ({ path, title, description, heading, markdown }) => {
+const render = ({ path, title, description, heading, markdown, disclaimer }) => {
   const url = `https://veinhealth.co${path}`
+  const readingMinutes = Math.max(3, Math.ceil(markdown.split(/\s+/).length / 220))
   const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: heading, description, mainEntityOfPage: url, publisher: { '@type': 'Organization', name: 'Vein Health' } },
     { '@type': 'BreadcrumbList', itemListElement: [
@@ -49,7 +51,7 @@ const render = ({ path, title, description, heading, markdown }) => {
     .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${escape(description)}" />`)
     .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${url}" />`)
     .replace('</head>', `<script type="application/ld+json" data-resource-schema="true">${schema}</script></head>`)
-    .replace('<div id="root"></div>', `<div id="root"><main class="resources-main article-main"><nav class="resource-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/articles/">Articles</a> / ${escape(heading)}</nav><article class="resource-article"><header class="resource-article__header"><p class="eyebrow">Vein Health articles</p><h1>${escape(heading)}</h1><p class="resource-article__lead">${escape(description)}</p><a class="resource-article__early-link" href="/waitlist">Get launch updates →</a></header><div class="resource-article__body">${body(markdown, path)}</div><a href="/waitlist">Join the waitlist</a></article></main></div>`)
+    .replace('<div id="root"></div>', `<div id="root"><main class="resources-main article-main"><nav class="resource-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/articles/">Articles</a> / ${escape(heading)}</nav><article class="resource-article"><header class="resource-article__header"><p class="eyebrow">Vein Health articles</p><h1>${escape(heading)}</h1><p class="resource-article__lead">${escape(description)}</p><div class="resource-article__byline"><span>Vein Health</span><span aria-hidden="true">·</span><span>${readingMinutes} min read</span></div></header>${figure(articleMedia[path][0], true)}<div class="resource-article__body">${body(markdown, path)}</div><aside class="resource-article__disclaimer" aria-label="Article information note">${escape(disclaimer)}</aside></article></main></div>`)
   const outputDir = join(dist, path.slice(1))
   mkdirSync(outputDir, { recursive: true })
   writeFileSync(join(outputDir, 'index.html'), html)
@@ -58,7 +60,7 @@ const render = ({ path, title, description, heading, markdown }) => {
 for (const article of articles) render(article)
 const articleDir = join(dist, 'articles')
 mkdirSync(articleDir, { recursive: true })
-const cards = articles.map((article, index) => `<a class="article-list-item" href="${article.path}"><span class="article-list-item__number">${String(index + 1).padStart(2, '0')}</span><span class="article-list-item__copy"><strong>${escape(article.heading)}</strong><span>${escape(article.description)}</span></span><span class="article-list-item__arrow">↗</span></a>`).join('')
+const cards = articles.map((article, index) => `<a class="article-list-item${index === 0 ? ' article-list-item--featured' : ''}" href="${article.path}"><img alt="" src="${escape(articleMedia[article.path][0].src)}" width="1536" height="1024" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"><span class="article-list-item__copy"><span class="article-list-item__label">Article ${String(index + 1).padStart(2, '0')}</span><strong>${escape(article.heading)}</strong><span>${escape(article.description)}</span><span class="article-list-item__read">Read article <span aria-hidden="true">↗</span></span></span></a>`).join('')
 writeFileSync(join(articleDir, 'index.html'), template.replace(/<title>[^<]*<\/title>/, '<title>Health Articles | Vein Health</title>').replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/, '<meta name="description" content="Read practical Vein Health articles about organizing medical records, understanding lab reports, and preparing for care appointments." />').replace(/<link rel="canonical" href="[^"]*"\s*\/>/, '<link rel="canonical" href="https://veinhealth.co/articles/" />').replace('<div id="root"></div>', `<div id="root"><main class="resources-main articles-index"><header class="articles-index__header"><p class="eyebrow">Vein Health articles</p><h1>Helpful reads for a clearer health journey.</h1><p>Practical, easy to follow articles on organizing your records and preparing for conversations with your care team.</p></header><div class="articles-list">${cards}</div></main></div>`))
 const legacyDir = join(dist, 'resources')
 mkdirSync(legacyDir, { recursive: true })

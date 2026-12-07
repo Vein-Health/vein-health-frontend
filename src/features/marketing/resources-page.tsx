@@ -11,6 +11,13 @@ import { PublicHeader } from './components/public-header'
 type Article = (typeof articles)[number]
 type ArticleVisual = { after: string; src: string; alt: string; caption: string }
 
+function ArticleFigure({ visual, featured = false }: { visual: ArticleVisual; featured?: boolean }) {
+  return <figure className={`article-figure${featured ? ' article-figure--featured' : ''}`}>
+    <img src={visual.src} alt={visual.alt} width="1536" height="1024" loading={featured ? 'eager' : 'lazy'} decoding="async" />
+    <figcaption>{visual.caption}</figcaption>
+  </figure>
+}
+
 const relatedPaths: Record<string, string[]> = {
   '/organize-medical-records': ['/scan-medical-documents', '/medical-records-for-doctor-appointment', '/how-to-get-medical-records'],
   '/scan-medical-documents': ['/organize-medical-records', '/medical-records-for-doctor-appointment'],
@@ -35,15 +42,15 @@ function inline(value: string): ReactNode[] {
 
 function ArticleBody({ article }: { article: Article }) {
   const blocks = article.markdown.replace(/([:.])\n(- )/g, '$1\n\n$2').split(/\n\s*\n/).slice(1)
-  const media = (articleMedia as Record<string, ArticleVisual[]>)[article.path] ?? []
+  const media = ((articleMedia as Record<string, ArticleVisual[]>)[article.path] ?? []).slice(1)
   const figuresAfter = new Map<number, ArticleVisual[]>()
   for (const visual of media) {
     const heading = blocks.findIndex((block) => block === `## ${visual.after}`)
     if (heading < 0) continue
     const nextHeading = blocks.findIndex((block, index) => index > heading && block.startsWith('## '))
-    const paragraph = blocks.findIndex((block, index) => index > heading && (nextHeading < 0 || index < nextHeading) && !block.startsWith('#') && !block.startsWith('- ') && !block.startsWith('|'))
-    if (paragraph < 0) continue
-    figuresAfter.set(paragraph, [...(figuresAfter.get(paragraph) ?? []), visual])
+    const end = (nextHeading < 0 ? blocks.length : nextHeading) - 1
+    if (end <= heading) continue
+    figuresAfter.set(end, [...(figuresAfter.get(end) ?? []), visual])
   }
   return blocks.map((block, index) => {
     const lines = block.split('\n')
@@ -56,7 +63,7 @@ function ArticleBody({ article }: { article: Article }) {
       const rows = lines.filter((line) => !/^\|[\s:|-]+\|$/.test(line))
       content = <div className="resource-table-wrap"><table><thead><tr>{rows[0].split('|').slice(1, -1).map((cell) => <th key={cell}>{cell.trim()}</th>)}</tr></thead><tbody>{rows.slice(1).map((row, rowIndex) => <tr key={rowIndex}>{row.split('|').slice(1, -1).map((cell, cellIndex) => <td key={cellIndex}>{inline(cell.trim())}</td>)}</tr>)}</tbody></table></div>
     } else content = <p>{inline(block.replace(/\n/g, ' '))}</p>
-    return <Fragment key={index}>{content}{figuresAfter.get(index)?.map((visual) => <figure className="article-figure" key={visual.src}><img src={visual.src} alt={visual.alt} width="1536" height="1024" loading="lazy" decoding="async" /><figcaption>{visual.caption}</figcaption></figure>)}</Fragment>
+    return <Fragment key={index}>{content}{figuresAfter.get(index)?.map((visual) => <ArticleFigure key={visual.src} visual={visual} />)}</Fragment>
   })
 }
 
@@ -74,10 +81,9 @@ export function ResourcesPage() {
         </header>
         <div className="articles-list">
           {articles.map((article, index) => (
-            <a className="article-list-item" href={article.path} key={article.path}>
-              <span aria-hidden="true" className="article-list-item__number">{String(index + 1).padStart(2, '0')}</span>
-              <span className="article-list-item__copy"><strong>{article.heading}</strong><span>{article.description}</span></span>
-              <span aria-hidden="true" className="article-list-item__arrow">↗</span>
+            <a className={`article-list-item${index === 0 ? ' article-list-item--featured' : ''}`} href={article.path} key={article.path}>
+              <img alt="" src={(articleMedia as Record<string, ArticleVisual[]>)[article.path][0].src} width="1536" height="1024" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+              <span className="article-list-item__copy"><span className="article-list-item__label">Article {String(index + 1).padStart(2, '0')}</span><strong>{article.heading}</strong><span>{article.description}</span><span className="article-list-item__read">Read article <span aria-hidden="true">↗</span></span></span>
             </a>
           ))}
         </div>
@@ -110,6 +116,8 @@ export function ResourceArticlePage() {
 
   if (!article) return <div className="resources-page"><PublicHeader /><main className="resources-main"><h1>Article not found</h1><a href="/articles/">Browse articles</a></main><PublicFooter /></div>
   const related = (relatedPaths[article.path] ?? []).map((path) => articles.find((item) => item.path === path)).filter((item): item is Article => Boolean(item))
+  const leadVisual = (articleMedia as Record<string, ArticleVisual[]>)[article.path][0]
+  const readingMinutes = Math.max(3, Math.ceil(article.markdown.split(/\s+/).length / 220))
   return (
     <div className="resources-page">
       <PageMetadata title={article.title} description={article.description} path={article.path} />
@@ -126,14 +134,11 @@ export function ResourceArticlePage() {
             <p className="eyebrow">Vein Health articles</p>
             <h1>{article.heading}</h1>
             <p className="resource-article__lead">{article.description}</p>
-            <div className="resource-article__byline"><span>Vein Health</span><span aria-hidden="true">·</span><span>General information</span></div>
-            <a className="resource-article__early-link" href="/waitlist">Get launch updates →</a>
+            <div className="resource-article__byline"><span>Vein Health</span><span aria-hidden="true">·</span><span>{readingMinutes} min read</span></div>
           </header>
+          <ArticleFigure featured visual={leadVisual} />
           <div className="resource-article__body"><ArticleBody article={article} /></div>
-          <aside className="resource-article__cta" aria-label="Join the waitlist">
-            <div><p className="eyebrow">Coming soon</p><h2>Stay close to what’s next.</h2><p>Join the Vein Health waitlist for launch updates and early access news.</p></div>
-            <a className="button button--primary" href="/waitlist">Join the waitlist</a>
-          </aside>
+          <aside className="resource-article__disclaimer" aria-label="Article information note">{article.disclaimer}</aside>
         </article>
         <section className="resource-related" aria-labelledby="related-heading">
           <h2 id="related-heading">More articles to explore</h2>

@@ -1,6 +1,6 @@
 # Article image manifest
 
-The seven public articles each contain two section-specific illustrations. The placements, alt text, and captions are defined in `article-media.json`; both the React article view and `scripts/prerender-resources.mjs` read that mapping.
+The seven public articles each contain two section-specific images. The first image appears below the article title, summary, and byline and supplies the preview on the articles index. The second appears after its relevant section, giving readers a visual pause between topics. The placements, alt text, and captions are defined in `article-media.json`; both the React article view and `scripts/prerender-resources.mjs` read that mapping.
 
 All 14 images were generated for this project with the built-in image generation tool on 2026-12-07. The selected PNG originals were encoded as WebP at quality 80 without resizing. They remain 1536 × 1024 px. The published WebP files total 1,175,882 bytes; each article requests only its two lazy-loaded images. The earlier flat SVG set and the later, crowded report mockups were retired after editorial review.
 

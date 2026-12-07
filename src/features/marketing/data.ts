@@ -5,6 +5,7 @@ export const navigationItems: readonly NavigationItem[] = [
   { href: '/#features', label: 'Features' },
   { href: '/#beat', label: 'BEAT' },
   { href: '/#faq', label: 'FAQ' },
+  { href: '/articles/', label: 'Articles' },
 ]
 
 export const faqItems: readonly FaqItem[] = [

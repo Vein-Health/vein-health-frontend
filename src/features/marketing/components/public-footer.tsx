@@ -16,14 +16,6 @@ export function PublicFooter() {
 
   return (
     <footer className="public-footer">
-      <div className="public-footer__waitlist" id="waitlist">
-        <div>
-          <h2>Be first to know</h2>
-          <p>Join the waitlist for launch updates and 10% off when Vein Health launches.</p>
-        </div>
-        <a className="button button--primary" href="/waitlist">Join waitlist</a>
-      </div>
-
       <div className="public-footer__content">
         <div className="public-footer__brand">
           <a aria-label="Vein Health home" className="brand-lockup" href="/">
@@ -34,7 +26,6 @@ export function PublicFooter() {
 
         <FooterColumn title="Explore">
           {navigationItems.map((item) => <a href={item.href} key={item.href}>{item.label}</a>)}
-          <a href="/articles/">Articles</a>
         </FooterColumn>
         <FooterColumn title="Connect">
           <a href="https://www.instagram.com/vein_healthai/" rel="noreferrer" target="_blank">Instagram</a>

@@ -8,13 +8,17 @@ import articleMedia from './article-media.json'
 import articles from './resources.json'
 
 describe('resource index', () => {
-  it('links the seven complete guides and the waitlist', () => {
+  it('shows seven editorial article cards without an extra footer signup panel', () => {
     render(<ResourcesPage />)
     const guides = document.querySelectorAll<HTMLAnchorElement>('.article-list-item')
     expect(guides).toHaveLength(7)
     expect(guides[0]).toHaveAttribute('href', '/organize-medical-records')
+    expect(guides[0].querySelector('img')).toHaveAttribute('src', articleMedia['/organize-medical-records'][0].src)
+    expect(guides[0]).toHaveClass('article-list-item--featured')
     expect(screen.getByRole('heading', { name: 'Helpful reads for a clearer health journey.' })).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Join waitlist' }).every((link) => link.getAttribute('href') === '/waitlist')).toBe(true)
+    expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toHaveTextContent('Articles')
+    expect(document.querySelector('.public-footer__waitlist')).not.toBeInTheDocument()
     expect(screen.queryByText('How to Organize Medical Records for Aging Parents')).not.toBeInTheDocument()
   })
 })
@@ -24,6 +28,8 @@ describe('article illustrations', () => {
     for (const article of articles) {
       const visuals = (articleMedia as Record<string, { after: string; src: string; alt: string; caption: string }[]>)[article.path]
       expect(visuals, article.path).toHaveLength(2)
+      expect(article.markdown.toLowerCase()).not.toContain('waitlist')
+      expect(article.disclaimer.length).toBeGreaterThan(50)
       for (const visual of visuals) {
         expect(article.markdown).toContain(`## ${visual.after}`)
         expect(visual.alt.length).toBeGreaterThan(30)
