@@ -1,5 +1,6 @@
 import {
   Outlet,
+  Navigate,
   createRootRoute,
   createRoute,
   createRouter,
@@ -65,6 +66,12 @@ const waitlistRoute = createRoute({
 const resourcesRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/resources/',
+  component: () => <Navigate to="/articles" />,
+})
+
+const articlesRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/articles/',
   component: ResourcesPage,
 })
 
@@ -83,6 +90,7 @@ const routeTree = rootRoute.addChildren([
   supportRoute,
   waitlistRoute,
   resourcesRoute,
+  articlesRoute,
   articleRoute,
 ])
 

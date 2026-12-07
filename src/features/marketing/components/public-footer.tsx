@@ -34,7 +34,7 @@ export function PublicFooter() {
 
         <FooterColumn title="Explore">
           {navigationItems.map((item) => <a href={item.href} key={item.href}>{item.label}</a>)}
-          <a href="/resources/">Resources</a>
+          <a href="/articles/">Articles</a>
         </FooterColumn>
         <FooterColumn title="Connect">
           <a href="https://www.instagram.com/vein_healthai/" rel="noreferrer" target="_blank">Instagram</a>
