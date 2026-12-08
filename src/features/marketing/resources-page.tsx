@@ -11,6 +11,30 @@ import { PublicHeader } from './components/public-header'
 type Article = (typeof articles)[number]
 type ArticleVisual = { after: string; src: string; alt: string; caption: string }
 
+const indexGroups = [
+  { id: 'records', title: 'Gather your records', description: 'Simple ways to collect, scan, and bring the right information to an appointment.', paths: ['/scan-medical-documents', '/how-to-get-medical-records', '/medical-records-for-doctor-appointment'] },
+  { id: 'everyday-care', title: 'Make sense of the details', description: 'Read results with more confidence and keep useful information close at hand.', paths: ['/how-to-read-blood-test-results', '/track-blood-test-results', '/how-to-keep-a-medication-list'] },
+] as const
+
+function readingTime(article: Article) {
+  return Math.max(3, Math.ceil(article.markdown.split(/\s+/).length / 220))
+}
+
+function IndexArticleRow({ article }: { article: Article }) {
+  const visual = (articleMedia as Record<string, ArticleVisual[]>)[article.path][0]
+  return (
+    <a className="article-index-row" href={article.path}>
+      <img src={visual.src} alt="" width="1536" height="1024" loading="lazy" decoding="async" />
+      <span className="article-index-row__text">
+        <strong>{article.heading}</strong>
+        <span>{article.description}</span>
+        <small>{readingTime(article)} min read</small>
+      </span>
+      <span className="article-index-row__arrow" aria-hidden="true">↗</span>
+    </a>
+  )
+}
+
 function ArticleFigure({ visual, featured = false }: { visual: ArticleVisual; featured?: boolean }) {
   return <figure className={`article-figure${featured ? ' article-figure--featured' : ''}`}>
     <img src={visual.src} alt={visual.alt} width="1536" height="1024" loading={featured ? 'eager' : 'lazy'} decoding="async" />
@@ -79,14 +103,22 @@ export function ResourcesPage() {
           <h1>Helpful reads for a clearer health journey.</h1>
           <p>Practical, easy to follow articles on organizing your records and preparing for conversations with your care team.</p>
         </header>
-        <div className="articles-list">
-          {articles.map((article, index) => (
-            <a className={`article-list-item${index === 0 ? ' article-list-item--featured' : ''}`} href={article.path} key={article.path}>
-              <img alt="" src={(articleMedia as Record<string, ArticleVisual[]>)[article.path][0].src} width="1536" height="1024" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-              <span className="article-list-item__copy"><span className="article-list-item__label">Article {String(index + 1).padStart(2, '0')}</span><strong>{article.heading}</strong><span>{article.description}</span><span className="article-list-item__read">Read article <span aria-hidden="true">↗</span></span></span>
-            </a>
-          ))}
-        </div>
+        <section className="articles-lead" aria-labelledby="articles-lead-heading">
+          <div className="articles-lead__intro"><span className="articles-index__kicker">Start here</span><h2 id="articles-lead-heading">A good place to begin</h2></div>
+          <a className="articles-lead__link" href={articles[0].path}>
+            <img alt="" src={(articleMedia as Record<string, ArticleVisual[]>)[articles[0].path][0].src} width="1536" height="1024" loading="eager" decoding="async" />
+            <span className="articles-lead__copy"><span className="articles-index__kicker">Featured article · {readingTime(articles[0])} min read</span><strong>{articles[0].heading}</strong><span>{articles[0].description}</span><span className="articles-lead__read">Read article <span aria-hidden="true">↗</span></span></span>
+          </a>
+        </section>
+        {indexGroups.map((group) => (
+          <section className="articles-topic" aria-labelledby={`${group.id}-heading`} key={group.id}>
+            <div className="articles-topic__heading"><h2 id={`${group.id}-heading`}>{group.title}</h2><p>{group.description}</p></div>
+            <div className="articles-topic__list">{group.paths.map((path) => {
+              const article = articles.find((item) => item.path === path)
+              return article ? <IndexArticleRow article={article} key={article.path} /> : null
+            })}</div>
+          </section>
+        ))}
       </main>
       <PublicFooter />
     </div>

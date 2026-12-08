@@ -8,13 +8,17 @@ import articleMedia from './article-media.json'
 import articles from './resources.json'
 
 describe('resource index', () => {
-  it('shows seven editorial article cards without an extra footer signup panel', () => {
+  it('shows one lead article and six articles grouped by topic', () => {
     render(<ResourcesPage />)
-    const guides = document.querySelectorAll<HTMLAnchorElement>('.article-list-item')
-    expect(guides).toHaveLength(7)
-    expect(guides[0]).toHaveAttribute('href', '/organize-medical-records')
-    expect(guides[0].querySelector('img')).toHaveAttribute('src', articleMedia['/organize-medical-records'][0].src)
-    expect(guides[0]).toHaveClass('article-list-item--featured')
+    const lead = document.querySelector<HTMLAnchorElement>('.articles-lead__link')
+    const rows = document.querySelectorAll<HTMLAnchorElement>('.article-index-row')
+    expect(lead).toHaveAttribute('href', '/organize-medical-records')
+    expect(lead?.querySelector('img')).toHaveAttribute('src', articleMedia['/organize-medical-records'][0].src)
+    expect(rows).toHaveLength(6)
+    expect(new Set([lead?.getAttribute('href'), ...Array.from(rows, (row) => row.getAttribute('href'))]).size).toBe(7)
+    expect(document.querySelectorAll('.articles-topic')).toHaveLength(2)
+    expect(screen.getByRole('heading', { name: 'Gather your records' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Make sense of the details' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Helpful reads for a clearer health journey.' })).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Join waitlist' }).every((link) => link.getAttribute('href') === '/waitlist')).toBe(true)
     expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toHaveTextContent('Articles')
