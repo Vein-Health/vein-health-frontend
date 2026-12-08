@@ -344,7 +344,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .button--primary { background: var(--blue); color: #fff; box-shadow: 0 14px 30px rgb(44 103 234 / 22%); }
 .closing-cta { padding: clamp(3.75rem, 6vw, 5.5rem) 1.5rem; text-align: center; }
 .closing-cta h2 { margin: 0; font-size: clamp(28px, 5vw, 40px); font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
-.closing-cta p { max-width: 32.5rem; margin: 0 auto; color: var(--slate); font-size: 17px; line-height: 1.65; }
+.closing-cta p { max-width: 32.5rem; margin: 0 auto 2.5rem; color: var(--slate); font-size: 17px; line-height: 1.65; }
 
 .public-footer { border-top: 1px solid var(--line); background: #fff; }
 .public-footer__content { display: grid; grid-template-columns: 1.4fr repeat(2, 1fr); gap: 3rem; max-width: 1320px; margin: 0 auto; padding: 3.6rem 2rem; }

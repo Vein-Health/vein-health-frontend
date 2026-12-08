@@ -83,7 +83,7 @@ describe('new landing page', () => {
     expect(screen.queryByRole('link', { name: 'Pricing' })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Login' })).not.toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Join waitlist' }).every((link) => link.getAttribute('href') === '/waitlist')).toBe(true)
-    expect(document.querySelector('.closing-cta a[href="/waitlist"]')).not.toBeInTheDocument()
+    expect(document.querySelectorAll('.closing-cta a[href="/waitlist"]')).toHaveLength(1)
     expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toHaveTextContent('Articles')
     const menuButton = screen.getByRole('button', { name: 'Open navigation menu' })
     fireEvent.click(menuButton)
