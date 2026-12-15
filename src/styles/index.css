@@ -102,6 +102,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .resource-article__body li { padding-left: .25rem; margin: .55rem 0; }
 .resource-article__body li::marker { color: #7697d5; }
 .resource-article__body a { color: var(--blue-deep); text-underline-offset: .2em; }
+.article-figure figcaption a[href="/assets/articles/organize-file-names.webp"] { padding: .1rem .25rem; border-radius: .25rem; background: var(--pale-blue); color: var(--blue-deep); font-weight: 700; text-underline-offset: .2em; }
 .resource-article__body code { padding: .1rem .3rem; border-radius: .25rem; background: var(--pale-blue); overflow-wrap: anywhere; }
 .article-figure { width: min(100%, 610px); margin: 2.7rem auto 3.2rem; }
 .article-figure--featured { width: 100%; margin: 0 auto 2.5rem; }

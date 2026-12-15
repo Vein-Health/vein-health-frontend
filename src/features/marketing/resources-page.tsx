@@ -38,7 +38,7 @@ function IndexArticleRow({ article }: { article: Article }) {
 function ArticleFigure({ visual, featured = false }: { visual: ArticleVisual; featured?: boolean }) {
   return <figure className={`article-figure${featured ? ' article-figure--featured' : ''}`}>
     <img src={visual.src} alt={visual.alt} width="1536" height="1024" loading={featured ? 'eager' : 'lazy'} decoding="async" />
-    <figcaption>{visual.caption}</figcaption>
+    <figcaption>{visual.src === '/assets/articles/organize-file-names.webp' ? <a href={visual.src}>{visual.caption}</a> : visual.caption}</figcaption>
   </figure>
 }
 

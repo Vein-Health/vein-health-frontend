@@ -1,7 +1,7 @@
 {
   "/organize-medical-records": [
     { "after": "2. Create clear document categories", "src": "/assets/articles/organize-categories.webp", "alt": "A person places a printed report in a folder marked Lab beside a Visits folder.", "caption": "Group records in categories you can find again." },
-    { "after": "3. Name your digital files consistently", "src": "/assets/articles/organize-file-names.webp", "alt": "A report is filed under a handwritten month, year, and document type label.", "caption": "Use the document date and type when naming a digital copy." }
+    { "after": "3. Name your digital files consistently", "src": "/assets/articles/organize-file-names.webp", "alt": "A report is filed under a handwritten month, year, and document type label.", "caption": "A report is filed under a handwritten month, year, and document type label." }
   ],
   "/scan-medical-documents": [
     { "after": "2. Use your phone's scanning feature", "src": "/assets/articles/scan-framing.webp", "alt": "A person holds a phone above a printed lab report in window light.", "caption": "Frame the whole page in even light." },

@@ -7,8 +7,8 @@ const articleMedia = JSON.parse(readFileSync(new URL('../src/features/marketing/
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
-const inline = (text) => escape(text).replace(/\[([^\]]+)\]\(\/waitlist\)/g, '<a href="/waitlist">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/`([^`]+)`/g, '<code>$1</code>')
-const figure = (visual, featured = false) => `<figure class="article-figure${featured ? ' article-figure--featured' : ''}"><img src="${escape(visual.src)}" alt="${escape(visual.alt)}" width="1536" height="1024" loading="${featured ? 'eager' : 'lazy'}" decoding="async"><figcaption>${escape(visual.caption)}</figcaption></figure>`
+const inline = (text) => escape(text).replace(/\[([^\]]+)\]\((\/[^)]*)\)/g, (_match, label, href) => `<a href="${escape(href)}">${label}</a>`).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/`([^`]+)`/g, '<code>$1</code>')
+const figure = (visual, featured = false) => `<figure class="article-figure${featured ? ' article-figure--featured' : ''}"><img src="${escape(visual.src)}" alt="${escape(visual.alt)}" width="1536" height="1024" loading="${featured ? 'eager' : 'lazy'}" decoding="async"><figcaption>${visual.src === '/assets/articles/organize-file-names.webp' ? `<a href="${escape(visual.src)}">${escape(visual.caption)}</a>` : escape(visual.caption)}</figcaption></figure>`
 const body = (markdown, path) => {
   const blocks = markdown.replace(/([:.])\n(- )/g, '$1\n\n$2').split(/\n\s*\n/).slice(1)
   const figuresAfter = new Map()

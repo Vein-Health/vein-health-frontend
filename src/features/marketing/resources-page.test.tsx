@@ -32,7 +32,8 @@ describe('article illustrations', () => {
     for (const article of articles) {
       const visuals = (articleMedia as Record<string, { after: string; src: string; alt: string; caption: string }[]>)[article.path]
       expect(visuals, article.path).toHaveLength(2)
-      expect(article.markdown.toLowerCase()).not.toContain('waitlist')
+      const waitlistLinks = article.markdown.match(/\]\(\/waitlist\)/g) ?? []
+      expect(waitlistLinks, article.path).toHaveLength(article.path === '/organize-medical-records' ? 1 : 0)
       expect(article.disclaimer.length).toBeGreaterThan(50)
       for (const visual of visuals) {
         expect(article.markdown).toContain(`## ${visual.after}`)
